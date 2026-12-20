@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayesha.dev — Junior Software Engineer Portfolio</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       Ultra-Modern Cosmic Dark Purple & Electric Cyan Neon Developer Theme
+       100% self-contained single file — zero external dependencies required
+    ========================================================================== */
+    :root {
+      --bg-primary: #030014;
+      --bg-secondary: #080422;
+      --bg-card: rgba(16, 11, 44, 0.56);
+      --bg-card-hover: rgba(25, 17, 66, 0.8);
+      --border-subtle: rgba(139, 92, 246, 0.22);
+      --border-glow: rgba(168, 85, 247, 0.6);
+
+      --purple-deep: #7c3aed;
+      --purple-bright: #a855f7;
+      --cyan-electric: #38bdf8;
+      --pink-accent: #e879f9;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --gradient-accent: linear-gradient(135deg, #a855f7 0%, #7c3aed 45%, #38bdf8 100%);
+      --gradient-text: linear-gradient(90deg, #c084fc 0%, #a855f7 32%, #38bdf8 66%, #c084fc 100%);
+      --gradient-card: linear-gradient(145deg, rgba(124, 58, 237, 0.16), rgba(56, 189, 248, 0.06));
+
+      --shadow-glow: 0 0 32px rgba(124, 58, 237, 0.32);
+      --shadow-card: 0 14px 38px rgba(0, 0, 0, 0.48);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --nav-height: 74px;
+      --max-width: 1200px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Neon Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gradient-accent);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.85), 0 0 8px rgba(56, 189, 248, 0.75);
+      z-index: 200;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* Custom Mouse Spotlight Glow Aura */
+    .cursor-spotlight {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.14) 0%, rgba(56, 189, 248, 0.07) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+      will-change: left, top;
+    }
+
+    /* Interactive Constellation Canvas Background */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Top Cosmic Arch / Horizon Glow */
+    .cosmic-horizon {
+      position: absolute;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130vw;
+      max-width: 1650px;
+      height: 540px;
+      border-radius: 0 0 50% 50%;
+      background: radial-gradient(ellipse at 50% 10%,
+        rgba(168, 85, 247, 0.48) 0%,
+        rgba(124, 58, 237, 0.28) 32%,
+        rgba(56, 189, 248, 0.16) 55%,
+        transparent 76%);
+      filter: blur(44px);
+      z-index: 1;
+      pointer-events: none;
+      animation: pulseGlow 7s ease-in-out infinite alternate;
+    }
+
+    .cosmic-arch-ring {
+      position: absolute;
+      top: -215px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92vw;
+      max-width: 1120px;
+      height: 365px;
+      border-radius: 50%;
+      border-bottom: 2px solid rgba(192, 132, 252, 0.6);
+      box-shadow:
+        0 18px 64px rgba(168, 85, 247, 0.48),
+        0 6px 24px rgba(56, 189, 248, 0.38),
+        inset 0 -18px 45px rgba(124, 58, 237, 0.3);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.72; transform: translateX(-50%) scale(1); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    }
+
+    /* Main Wrapper */
+    main, header, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Animated Shimmer Gradient Text */
+    .gradient-text {
+      background: var(--gradient-text);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      animation: shimmerText 6s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      color: #d8b4fe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.2);
+    }
+
+    .section-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-electric);
+      box-shadow: 0 0 10px var(--cyan-electric);
+      animation: blinkDot 2s infinite ease-in-out;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 25px;
+      border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      font-weight: 650;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: #ffffff;
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(168, 85, 247, 0.6), 0 0 18px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(17, 12, 46, 0.7);
+      color: var(--text-primary);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan-electric);
+      background: rgba(56, 189, 248, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.82rem;
+    }
+
+    /* Glassmorphism & 3D Tilt Spotlight Cards */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, transform 0.18s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(168, 85, 247, 0.18),
+        rgba(56, 189, 248, 0.08) 40%,
+        transparent 75%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.72s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-34px);
+      transition: opacity 0.72s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.68s ease, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       NAVBAR (Glassmorphism Sticky Header)
+    ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: rgba(3, 0, 20, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.18);
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(3, 0, 20, 0.9);
+      border-bottom-color: rgba(168, 85, 247, 0.38);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.24rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.55);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(17, 12, 46, 0.58);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+    }
+
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 550;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      background: rgba(124, 58, 237, 0.42);
+      box-shadow: 0 0 12px rgba(124, 58, 237, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(17, 12, 46, 0.72);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: rgba(6, 2, 28, 0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 18px 24px 26px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 8px;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 550;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(124, 58, 237, 0.25);
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+    ========================================================================== */
+    .hero {
+      padding: 72px 0 60px;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      background: rgba(17, 12, 46, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.48);
+      color: #e9d5ff;
+      font-size: 0.86rem;
+      font-weight: 650;
+      margin-bottom: 22px;
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.28);
+    }
+
+    .hero-title {
+      font-size: clamp(2.45rem, 5.1vw, 4.15rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    /* Dynamic Typewriter Role */
+    .typewriter-line {
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 700;
+      color: var(--cyan-electric);
+      margin-bottom: 18px;
+      min-height: 2.1rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.3em;
+      background: var(--pink-accent);
+      box-shadow: 0 0 10px var(--pink-accent);
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 32px;
+      line-height: 1.72;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Orbiting Tech Constellation */
+    .orbit-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-core {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #e879f9, #7c3aed 52%, #1e1b4b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 42px rgba(168, 85, 247, 0.7),
+        0 0 84px rgba(56, 189, 248, 0.35);
+      z-index: 3;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      text-align: center;
+      animation: corePulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes corePulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .orbit-core span {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .orbit-core small {
+      font-size: 0.68rem;
+      color: #e0f2fe;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(168, 85, 247, 0.38);
+      pointer-events: none;
+    }
+
+    .orbit-ring-1 {
+      width: 56%;
+      height: 56%;
+      animation: spinOrbit 20s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      width: 82%;
+      height: 82%;
+      border-color: rgba(56, 189, 248, 0.32);
+      animation: spinOrbit 32s linear infinite reverse;
+    }
+
+    .orbit-ring-3 {
+      width: 100%;
+      height: 100%;
+      border-style: solid;
+      border-color: rgba(139, 92, 246, 0.16);
+    }
+
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .tech-badge {
+      position: absolute;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(13, 9, 36, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      backdrop-filter: blur(10px);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f8fafc;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(124, 58, 237, 0.28);
+      z-index: 4;
+      cursor: default;
+      transition: var(--transition);
+      animation: floatBadge 4.5s ease-in-out infinite;
+    }
+
+    .tech-badge:hover {
+      transform: scale(1.15) !important;
+      border-color: var(--cyan-electric);
+      color: var(--cyan-electric);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .tb-1 { top: 4%; left: 42%; animation-delay: 0s; border-color: rgba(56, 189, 248, 0.6); }
+    .tb-2 { top: 18%; right: 4%; animation-delay: 0.6s; }
+    .tb-3 { top: 46%; right: -2%; animation-delay: 1.2s; border-color: rgba(232, 121, 249, 0.55); }
+    .tb-4 { bottom: 16%; right: 6%; animation-delay: 1.8s; }
+    .tb-5 { bottom: 3%; left: 41%; animation-delay: 0.9s; border-color: rgba(56, 189, 248, 0.6); }
+    .tb-6 { bottom: 16%; left: 5%; animation-delay: 1.5s; }
+    .tb-7 { top: 46%; left: -3%; animation-delay: 2.1s; border-color: rgba(232, 121, 249, 0.55); }
+    .tb-8 { top: 18%; left: 5%; animation-delay: 0.4s; }
+    .tb-9 { top: 27%; left: 26%; animation-delay: 1.1s; font-size: 0.76rem; padding: 7px 11px; }
+
+    /* Stats Bar */
+    .stats-bar {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: rgba(13, 9, 36, 0.68);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 8px 12px;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: rgba(139, 92, 246, 0.25);
+    }
+
+    .stat-number {
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      font-weight: 850;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       ABOUT, SNAPSHOT CARDS & CORE COMPETENCIES
+    ========================================================================== */
+    .about-objective {
+      max-width: 900px;
+      margin: 0 auto 36px;
+      padding: 32px 36px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(17, 12, 46, 0.75));
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      font-size: 1.07rem;
+      line-height: 1.82;
+      color: var(--text-secondary);
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .snapshot-card {
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .snapshot-card small {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan-electric);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .snapshot-card strong {
+      font-size: 0.96rem;
+      color: #fff;
+    }
+
+    .competency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .competency-card {
+      padding: 28px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c084fc;
+      margin-bottom: 18px;
+    }
+
+    .competency-card h3 {
+      font-size: 1.12rem;
+      font-weight: 750;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .competency-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.66;
+    }
+
+    /* ==========================================================================
+       WORK EXPERIENCE TIMELINE
+    ========================================================================== */
+    .timeline {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--purple-bright), var(--cyan-electric), rgba(124, 58, 237, 0.15));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -34px;
+      top: 26px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--cyan-electric);
+      box-shadow: 0 0 20px var(--cyan-electric);
+      z-index: 2;
+    }
+
+    .timeline-card {
+      padding: 32px;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .exp-role {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .exp-company {
+      font-size: 1rem;
+      color: #c084fc;
+      font-weight: 600;
+    }
+
+    .exp-duration {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: var(--cyan-electric);
+      font-size: 0.84rem;
+      font-weight: 650;
+    }
+
+    .exp-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .exp-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--cyan-electric);
+      font-weight: bold;
+    }
+
+    /* ==========================================================================
+       TECHNICAL SKILLS, MATRIX & MULTILINGUAL BARS
+    ========================================================================== */
+    .skills-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .skill-tab-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      background: rgba(17, 12, 46, 0.65);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .skill-tab-btn:hover {
+      border-color: var(--purple-bright);
+      color: #fff;
+    }
+
+    .skill-tab-btn.active {
+      background: var(--gradient-accent);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+    }
+
+    .skills-panel {
+      display: none;
+      animation: fadePanel 0.42s ease;
+    }
+
+    .skills-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 24px;
+    }
+
+    .skill-card h4 {
+      font-size: 1.04rem;
+      font-weight: 750;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      font-size: 0.84rem;
+      font-weight: 550;
+      color: #e9d5ff;
+      transition: var(--transition);
+    }
+
+    .skill-pill:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan-electric);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Detailed Proficiency Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .matrix-card {
+      padding: 24px;
+      border-top: 3px solid var(--purple-bright);
+    }
+
+    .matrix-card:nth-child(even) {
+      border-top-color: var(--cyan-electric);
+    }
+
+    .matrix-card h4 {
+      font-size: 1.06rem;
+      font-weight: 750;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .matrix-tools {
+      font-size: 0.83rem;
+      color: var(--cyan-electric);
+      font-weight: 650;
+      margin-bottom: 10px;
+    }
+
+    .matrix-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    /* Multilingual Progress Bars */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .lang-card {
+      padding: 20px 22px;
+    }
+
+    .lang-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .lang-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .lang-level {
+      font-size: 0.8rem;
+      color: var(--cyan-electric);
+      font-weight: 650;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: var(--gradient-accent);
+      width: 0;
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       PROJECTS (3D Tilt + Expandable Details)
+    ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .project-index {
+      font-size: 0.82rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      color: var(--cyan-electric);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .project-role {
+      font-size: 0.8rem;
+      color: #d8b4fe;
+      font-weight: 650;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 750;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .project-summary {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .project-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease, opacity 0.4s ease;
+      opacity: 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      border-left: 2px solid var(--cyan-electric);
+      padding-left: 14px;
+      margin-bottom: 0;
+    }
+
+    .project-details.expanded {
+      max-height: 260px;
+      opacity: 1;
+      margin-bottom: 16px;
+    }
+
+    .project-details li {
+      margin-bottom: 6px;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tech-tag {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .toggle-details-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      color: #c084fc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .toggle-details-btn:hover {
+      color: var(--cyan-electric);
+    }
+
+    /* ==========================================================================
+       COURSEWORK & METHODOLOGY GRIDS
+    ========================================================================== */
+    .coursework-grid,
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .course-card,
+    .method-card {
+      padding: 26px;
+    }
+
+    .course-card h3,
+    .method-card h3 {
+      font-size: 1.12rem;
+      font-weight: 750;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .course-card p,
+    .method-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.66;
+    }
+
+    /* ==========================================================================
+       EDUCATION (Strictly B.Sc., HSC, SSC)
+    ========================================================================== */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .edu-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edu-year {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      color: #e9d5ff;
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .edu-card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .edu-institute {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .edu-result {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      font-size: 0.96rem;
+      font-weight: 750;
+      color: var(--cyan-electric);
+    }
+
+    /* ==========================================================================
+       ACHIEVEMENTS, LEADERSHIP & HOBBIES
+    ========================================================================== */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .list-card {
+      padding: 32px;
+    }
+
+    .list-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(139, 92, 246, 0.18);
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .feature-list li:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .feature-list strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .feature-list span {
+      font-size: 0.82rem;
+      color: var(--cyan-electric);
+      font-weight: 600;
+    }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .hobby-card {
+      padding: 26px;
+    }
+
+    .hobby-card h4 {
+      font-size: 1.08rem;
+      font-weight: 750;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .hobby-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.66;
+    }
+
+    /* ==========================================================================
+       CONTACT & REFERENCES
+    ========================================================================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 32px;
+      margin-bottom: 52px;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-info-card {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan-electric);
+    }
+
+    .contact-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-body small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-body p {
+      font-size: 0.96rem;
+      font-weight: 650;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan-electric);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .copy-btn:hover {
+      background: var(--cyan-electric);
+      color: #030014;
+    }
+
+    .contact-form-card {
+      padding: 32px;
+    }
+
+    .contact-form-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: rgba(3, 0, 20, 0.75);
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--cyan-electric);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    textarea.form-control {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .references-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .ref-card {
+      padding: 26px;
+    }
+
+    .ref-card h4 {
+      font-size: 1.08rem;
+      font-weight: 750;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .ref-designation {
+      font-size: 0.88rem;
+      color: #c084fc;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .ref-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: rgba(13, 9, 36, 0.96);
+      border: 1px solid var(--cyan-electric);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 999;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(139, 92, 246, 0.22);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      background: rgba(3, 0, 20, 0.78);
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(17, 12, 46, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.48);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 90;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--purple-deep);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+    ========================================================================== */
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .typewriter-line {
+        justify-content: center;
+      }
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .orbit-wrapper {
+        max-width: 340px;
+        margin-top: 20px;
+      }
+      .stats-bar,
+      .snapshot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-item:nth-child(2)::after {
+        display: none;
+      }
+      .dual-grid,
+      .contact-layout,
+      .hobbies-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      section {
+        padding: 72px 0;
+      }
+      .nav-actions {
+        display: none;
+      }
+      .stats-bar,
+      .snapshot-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat-item::after {
+        display: none !important;
+      }
+      .timeline {
+        padding-left: 26px;
+      }
+      .timeline-dot {
+        left: -24px;
+        width: 16px;
+        height: 16px;
+      }
+      .timeline-card,
+      .contact-form-card,
+      .list-card {
+        padding: 22px;
+      }
+    }
+
+    /* Clean Print / Resume Mode */
+    @media print {
+      #stars-canvas, .cosmic-horizon, .cosmic-arch-ring, .cursor-spotlight,
+      .scroll-progress, .navbar, .mobile-drawer, .back-to-top, .toast,
+      .copy-btn, .hero-buttons, .contact-form-card {
+        display: none !important;
+      }
+      body, html {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      .glass-card, .about-objective, .stats-bar {
+        background: #fff !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        color: #111 !important;
+      }
+      .gradient-text, h1, h2, h3, h4, p, li, span, strong, small {
+        color: #111 !important;
+        -webkit-text-fill-color: #111 !important;
+      }
+      .reveal, .reveal-left, .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Neon Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Mouse Spotlight Aura -->
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
+  <!-- Interactive Constellation Canvas -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cosmic Top Horizon Glow & Arch -->
+  <div class="cosmic-horizon" aria-hidden="true"></div>
+  <div class="cosmic-arch-ring" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphism Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="Ayesha.dev Home">
+        <span class="logo-icon">A</span>
+        <span>Ayesha<span class="gradient-text">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#coursework">Coursework</a>
+        <a href="#education">Education</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#about">About &amp; Competencies</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills &amp; Matrix</a>
+    <a href="#projects">Projects</a>
+    <a href="#coursework">Academic Coursework</a>
+    <a href="#education">Education</a>
+    <a href="#methodology">Engineering Methodology</a>
+    <a href="#achievements">Achievements &amp; Hobbies</a>
+    <a href="#contact">Contact &amp; References</a>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         1. HERO SECTION
+    ======================================================================= -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal-left">
+            <div class="hero-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2">
+                <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z"/>
+              </svg>
+              Junior Software Engineer Portfolio
+            </div>
+
+            <h1 class="hero-title">
+              Providing the best <span class="gradient-text">software experience</span>
+            </h1>
+
+            <div class="typewriter-line" aria-live="polite">
+              <span id="typewriterText"></span><span class="typewriter-cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-subtitle">
+              Hi, I'm <strong>Ayesha</strong> — a B.Sc. in Computer Science &amp; Engineering (CSE) graduate from Northern University Bangladesh, dedicated to crafting reliable web applications, clean modular code, and normalized relational databases.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#projects" class="btn btn-primary">
+                Explore Projects
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary" id="printResumeBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download / Print Resume
+              </button>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+
+            <div class="hero-location">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Uttara, Dhaka-1230, Bangladesh
+            </div>
+          </div>
+
+          <!-- Right Orbiting Tech Constellation -->
+          <div class="orbit-wrapper reveal-scale">
+            <div class="orbit-ring orbit-ring-3"></div>
+            <div class="orbit-ring orbit-ring-2"></div>
+            <div class="orbit-ring orbit-ring-1"></div>
+
+            <div class="orbit-core">
+              <span>CSE</span>
+              <small>Developer</small>
+            </div>
+
+            <div class="tech-badge tb-1">Python</div>
+            <div class="tech-badge tb-2">Java</div>
+            <div class="tech-badge tb-3">JS</div>
+            <div class="tech-badge tb-4">MySQL</div>
+            <div class="tech-badge tb-5">HTML5</div>
+            <div class="tech-badge tb-6">CSS3</div>
+            <div class="tech-badge tb-7">C++</div>
+            <div class="tech-badge tb-8">C</div>
+            <div class="tech-badge tb-9">Git</div>
+          </div>
+        </div>
+
+        <!-- Animated Stats Bar -->
+        <div class="stats-bar reveal">
+          <div class="stat-item">
+            <div class="stat-number gradient-text" data-target="6" data-suffix="+">0+</div>
+            <div class="stat-label">Months Internship</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number gradient-text" data-target="5" data-suffix="+">0+</div>
+            <div class="stat-label">Major Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number gradient-text" data-target="150" data-suffix="+">0+</div>
+            <div class="stat-label">DSA Problems</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number gradient-text" data-target="6" data-suffix="">0</div>
+            <div class="stat-label">Languages</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ABOUT ME & CORE COMPETENCIES
+    ======================================================================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> About Me</div>
+          <h2 class="section-title">Engineering <span class="gradient-text">Reliable Solutions</span></h2>
+          <p class="section-subtitle">Combining solid computer science fundamentals with practical full-stack web &amp; database experience.</p>
+        </div>
+
+        <div class="about-objective glass-card reveal">
+          "A motivated, detail-oriented, and enthusiastic Computer Science and Engineering graduate seeking an entry-level Junior Software Engineer position in a progressive, technology-driven organization where I can apply my strong academic knowledge, build scalable and reliable software solutions, gain deeper practical industry expertise, and contribute meaningfully toward organizational growth and engineering excellence."
+        </div>
+
+        <!-- Personal Snapshot Cards -->
+        <div class="snapshot-grid">
+          <div class="glass-card tilt-card snapshot-card reveal">
+            <small>Location</small>
+            <strong>Uttara, Dhaka-1230</strong>
+          </div>
+          <div class="glass-card tilt-card snapshot-card reveal">
+            <small>Availability</small>
+            <strong>Immediate / Full-Time</strong>
+          </div>
+          <div class="glass-card tilt-card snapshot-card reveal">
+            <small>Nationality</small>
+            <strong>Bangladeshi</strong>
+          </div>
+          <div class="glass-card tilt-card snapshot-card reveal">
+            <small>Focus</small>
+            <strong>Full-Stack &amp; Databases</strong>
+          </div>
+        </div>
+
+        <div class="competency-grid">
+          <article class="glass-card tilt-card competency-card reveal">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Software Development Lifecycle (SDLC)</h3>
+            <p>Comprehensive understanding of requirement gathering, system analysis, architectural design, modular coding, unit and regression testing, debugging, and structured deployment workflows.</p>
+          </article>
+
+          <article class="glass-card tilt-card competency-card reveal">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"></path>
+              </svg>
+            </div>
+            <h3>Object-Oriented &amp; Algorithmic Thinking</h3>
+            <p>Proficient in applying OOP principles (encapsulation, inheritance, polymorphism, abstraction), core data structures, and efficient algorithms to solve real-world computational problems.</p>
+          </article>
+
+          <article class="glass-card tilt-card competency-card reveal">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Full-Stack Web Fundamentals</h3>
+            <p>Capable of engineering clean, accessible, and responsive front-end user interfaces using HTML5, CSS3, and JavaScript, connected seamlessly with Python backends and relational databases.</p>
+          </article>
+
+          <article class="glass-card tilt-card competency-card reveal">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3>Relational Database Engineering</h3>
+            <p>Experienced in ER modeling, database schema normalization (1NF–3NF), referential integrity enforcement, and writing optimized SQL queries for accurate data retrieval and reporting.</p>
+          </article>
+
+          <article class="glass-card tilt-card competency-card reveal">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Communication, Documentation &amp; Collaboration</h3>
+            <p>Experienced in authoring clear software requirement specifications, user guides, and technical reports while delivering confident presentations and collaborating smoothly across agile teams.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. WORK EXPERIENCE
+    ======================================================================= -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Experience</div>
+          <h2 class="section-title">Professional <span class="gradient-text">Journey</span></h2>
+          <p class="section-subtitle">Six months of full-time hands-on industry experience in software engineering and QA.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="glass-card timeline-card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Junior Software Developer (Intern)</h3>
+                  <div class="exp-company">Northbridge Software Solutions Ltd., Dhaka</div>
+                </div>
+                <span class="exp-duration">June 2024 – December 2024 (6 Months)</span>
+              </div>
+
+              <ul class="exp-list">
+                <li>Assisted senior engineers in developing, enhancing, testing, and debugging responsive web application modules using HTML5, CSS3, JavaScript, and Python across multiple project sprints.</li>
+                <li>Designed, normalized, and optimized relational database schemas and complex SQL queries in MySQL to improve backend data retrieval speed, reporting accuracy, and transactional consistency.</li>
+                <li>Participated actively in daily stand-up meetings, bi-weekly sprint planning, task estimation, and peer code reviews using Git and GitHub to maintain clean, readable, and well-documented codebases.</li>
+                <li>Performed thorough functional, usability, and regression testing on client-facing features, reproducing edge cases and resolving UI layout and JavaScript logic defects prior to production releases.</li>
+                <li>Prepared structured technical documentation, API integration notes, user manuals, and project progress presentations for internal engineering teams and project leads.</li>
+                <li>Collaborated with UI/UX designers and QA analysts to ensure cross-browser compatibility, mobile responsiveness, and adherence to internal coding standards.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. TECHNICAL SKILLS, PROFICIENCY MATRIX & LANGUAGES
+    ======================================================================= -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Technical Arsenal</div>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Proficiency Matrix</span></h2>
+          <p class="section-subtitle">Interactive breakdown of my programming languages, web stack, databases, tools, and spoken languages.</p>
+        </div>
+
+        <div class="skills-tabs reveal" role="tablist" aria-label="Skill Categories">
+          <button class="skill-tab-btn active" data-tab="all" role="tab" aria-selected="true">All</button>
+          <button class="skill-tab-btn" data-tab="languages" role="tab" aria-selected="false">Languages</button>
+          <button class="skill-tab-btn" data-tab="web" role="tab" aria-selected="false">Web</button>
+          <button class="skill-tab-btn" data-tab="database" role="tab" aria-selected="false">Databases</button>
+          <button class="skill-tab-btn" data-tab="tools" role="tab" aria-selected="false">Tools &amp; OS</button>
+          <button class="skill-tab-btn" data-tab="soft" role="tab" aria-selected="false">Soft Skills</button>
+        </div>
+
+        <div class="skills-panel active" id="panel-all">
+          <div class="skills-grid">
+            <div class="glass-card skill-card reveal">
+              <h4>Programming Languages</h4>
+              <div class="pill-group">
+                <span class="skill-pill">C</span>
+                <span class="skill-pill">C++</span>
+                <span class="skill-pill">Java</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">OOP</span>
+                <span class="skill-pill">DSA</span>
+                <span class="skill-pill">Exception &amp; File Handling</span>
+              </div>
+            </div>
+            <div class="glass-card skill-card reveal">
+              <h4>Web Technologies</h4>
+              <div class="pill-group">
+                <span class="skill-pill">HTML5</span>
+                <span class="skill-pill">CSS3</span>
+                <span class="skill-pill">JavaScript (ES6+)</span>
+                <span class="skill-pill">Flexbox &amp; Grid</span>
+                <span class="skill-pill">DOM Manipulation</span>
+                <span class="skill-pill">Async Fetch &amp; JSON</span>
+                <span class="skill-pill">REST API Basics</span>
+              </div>
+            </div>
+            <div class="glass-card skill-card reveal">
+              <h4>Database Management</h4>
+              <div class="pill-group">
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">PostgreSQL</span>
+                <span class="skill-pill">SQLite</span>
+                <span class="skill-pill">ER Modeling</span>
+                <span class="skill-pill">Normalization (1NF–3NF)</span>
+                <span class="skill-pill">Complex SQL Queries</span>
+                <span class="skill-pill">Indexing</span>
+              </div>
+            </div>
+            <div class="glass-card skill-card reveal">
+              <h4>Tools &amp; Operating Systems</h4>
+              <div class="pill-group">
+                <span class="skill-pill">Git</span>
+                <span class="skill-pill">GitHub</span>
+                <span class="skill-pill">VS Code</span>
+                <span class="skill-pill">IntelliJ IDEA</span>
+                <span class="skill-pill">Code::Blocks</span>
+                <span class="skill-pill">PyCharm</span>
+                <span class="skill-pill">Postman</span>
+                <span class="skill-pill">LaTeX</span>
+                <span class="skill-pill">Windows 10/11</span>
+                <span class="skill-pill">macOS</span>
+                <span class="skill-pill">Linux (Ubuntu)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-panel" id="panel-languages">
+          <div class="skills-grid">
+            <div class="glass-card skill-card">
+              <h4>Core Programming</h4>
+              <div class="pill-group">
+                <span class="skill-pill">C</span>
+                <span class="skill-pill">C++</span>
+                <span class="skill-pill">Java</span>
+                <span class="skill-pill">Python</span>
+              </div>
+            </div>
+            <div class="glass-card skill-card">
+              <h4>Concepts</h4>
+              <div class="pill-group">
+                <span class="skill-pill">OOP</span>
+                <span class="skill-pill">Data Structures &amp; Algorithms</span>
+                <span class="skill-pill">Exception Management</span>
+                <span class="skill-pill">File Handling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-panel" id="panel-web">
+          <div class="skills-grid">
+            <div class="glass-card skill-card">
+              <h4>Front-End Web</h4>
+              <div class="pill-group">
+                <span class="skill-pill">HTML5</span>
+                <span class="skill-pill">CSS3</span>
+                <span class="skill-pill">JavaScript (ES6+)</span>
+                <span class="skill-pill">Responsive Design</span>
+              </div>
+            </div>
+            <div class="glass-card skill-card">
+              <h4>API &amp; Interactivity</h4>
+              <div class="pill-group">
+                <span class="skill-pill">DOM Manipulation</span>
+                <span class="skill-pill">Async Fetch &amp; JSON</span>
+                <span class="skill-pill">REST API Basics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-panel" id="panel-database">
+          <div class="skills-grid">
+            <div class="glass-card skill-card">
+              <h4>DBMS Platforms</h4>
+              <div class="pill-group">
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">PostgreSQL</span>
+                <span class="skill-pill">SQLite</span>
+              </div>
+            </div>
+            <div class="glass-card skill-card">
+              <h4>Design &amp; Tuning</h4>
+              <div class="pill-group">
+                <span class="skill-pill">ER Modeling</span>
+                <span class="skill-pill">Normalization (1NF–3NF)</span>
+                <span class="skill-pill">Multi-Table Joins</span>
+                <span class="skill-pill">Indexing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-panel" id="panel-tools">
+          <div class="skills-grid">
+            <div class="glass-card skill-card">
+              <h4>Dev Tools &amp; Office</h4>
+              <div class="pill-group">
+                <span class="skill-pill">Git &amp; GitHub</span>
+                <span class="skill-pill">VS Code</span>
+                <span class="skill-pill">IntelliJ IDEA</span>
+                <span class="skill-pill">Code::Blocks</span>
+                <span class="skill-pill">PyCharm</span>
+                <span class="skill-pill">Postman</span>
+                <span class="skill-pill">MS Office</span>
+                <span class="skill-pill">LaTeX</span>
+              </div>
+            </div>
+            <div class="glass-card skill-card">
+              <h4>Operating Systems</h4>
+              <div class="pill-group">
+                <span class="skill-pill">Windows 10/11</span>
+                <span class="skill-pill">macOS</span>
+                <span class="skill-pill">Linux (Ubuntu CLI)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-panel" id="panel-soft">
+          <div class="skills-grid">
+            <div class="glass-card skill-card">
+              <h4>Soft Skills</h4>
+              <div class="pill-group">
+                <span class="skill-pill">Leadership</span>
+                <span class="skill-pill">Public Speaking</span>
+                <span class="skill-pill">Presentation Skills</span>
+                <span class="skill-pill">Teamwork</span>
+                <span class="skill-pill">Analytical &amp; Critical Thinking</span>
+                <span class="skill-pill">Time Management</span>
+                <span class="skill-pill">Adaptability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Technical Proficiency Matrix -->
+        <div class="section-header reveal" style="margin-top: 64px; margin-bottom: 24px;">
+          <h3 style="font-size: 1.48rem; font-weight: 800;">Detailed Technical <span class="gradient-text">Proficiency Matrix</span></h3>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="glass-card tilt-card matrix-card reveal">
+            <h4>Core Programming</h4>
+            <div class="matrix-tools">C, C++, Java, Python</div>
+            <p>Designing modular classes, implementing STL containers and collections, managing memory and file streams, and writing clean Python scripts for backend logic and data processing.</p>
+          </div>
+          <div class="glass-card tilt-card matrix-card reveal">
+            <h4>Front-End Web Development</h4>
+            <div class="matrix-tools">HTML5, CSS3, JavaScript</div>
+            <p>Crafting semantic web pages, mobile-first responsive layouts, interactive forms with client-side validation, dynamic DOM updates, and REST API consumption.</p>
+          </div>
+          <div class="glass-card tilt-card matrix-card reveal">
+            <h4>Database Engineering</h4>
+            <div class="matrix-tools">MySQL, PostgreSQL, SQLite</div>
+            <p>Translating business rules into normalized relational schemas, defining primary/foreign keys, writing aggregate and join queries, and verifying data integrity.</p>
+          </div>
+          <div class="glass-card tilt-card matrix-card reveal">
+            <h4>Version Control &amp; QA</h4>
+            <div class="matrix-tools">Git, GitHub, Postman, Linux</div>
+            <p>Managing feature branches, resolving merge conflicts, testing API endpoints, documenting test cases, and configuring local development servers on Ubuntu Linux.</p>
+          </div>
+        </div>
+
+        <!-- Multilingual Communication -->
+        <div class="section-header reveal" style="margin-top: 64px; margin-bottom: 24px;">
+          <h3 style="font-size: 1.48rem; font-weight: 800;">Multilingual <span class="gradient-text">Communication</span></h3>
+        </div>
+
+        <div class="lang-grid" id="langGrid">
+          <div class="glass-card lang-card reveal">
+            <div class="lang-top"><span class="lang-name">1. Bangla</span><span class="lang-level">Native</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="100%"></div></div>
+          </div>
+          <div class="glass-card lang-card reveal">
+            <div class="lang-top"><span class="lang-name">2. English</span><span class="lang-level">Professional Working</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="88%"></div></div>
+          </div>
+          <div class="glass-card lang-card reveal">
+            <div class="lang-top"><span class="lang-name">3. Hindi</span><span class="lang-level">Conversational</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="65%"></div></div>
+          </div>
+          <div class="glass-card lang-card reveal">
+            <div class="lang-top"><span class="lang-name">4. Urdu</span><span class="lang-level">Conversational</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="62%"></div></div>
+          </div>
+          <div class="glass-card lang-card reveal">
+            <div class="lang-top"><span class="lang-name">5. Japanese</span><span class="lang-level">Basic / Elementary</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="32%"></div></div>
+          </div>
+          <div class="glass-card lang-card reveal">
+            <div class="lang-top"><span class="lang-name">6. French</span><span class="lang-level">Basic / Elementary</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="30%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. KEY ACADEMIC & SOFTWARE PROJECTS (Expandable 3D Tilt Cards)
+    ======================================================================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Projects</div>
+          <h2 class="section-title">Featured <span class="gradient-text">Software Projects</span></h2>
+          <p class="section-subtitle">Click "View Highlights" on any card to expand technical implementation details.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="glass-card tilt-card project-card reveal">
+            <div class="project-top">
+              <span class="project-index">01</span>
+              <span class="project-role">Full-Stack Developer</span>
+            </div>
+            <h3>Smart University Management &amp; Student Portal System</h3>
+            <p class="project-summary">Full-stack web portal for managing student course registration, semester enrollment, class attendance, notice boards, and automated CGPA calculation.</p>
+            <ul class="project-details">
+              <li>Implemented secure role-based authentication and customized dashboards for students, faculty, and staff.</li>
+              <li>Engineered normalized MySQL schema with strict foreign-key constraints to prevent scheduling conflicts and grade discrepancies.</li>
+            </ul>
+            <div class="project-footer">
+              <button type="button" class="toggle-details-btn">View Highlights +</button>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">MySQL</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card project-card reveal">
+            <div class="project-top">
+              <span class="project-index">02</span>
+              <span class="project-role">Lead Developer</span>
+            </div>
+            <h3>Automated Library &amp; Inventory Tracking Application</h3>
+            <p class="project-summary">Desktop library management system supporting real-time catalog search by title, author, or ISBN, issue/return tracking, and overdue fine calculation.</p>
+            <ul class="project-details">
+              <li>Designed normalized MySQL tables maintaining data integrity across thousands of book copies and borrower histories.</li>
+              <li>Applied modular OOP architecture separating business logic from UI components for easy maintenance.</li>
+            </ul>
+            <div class="project-footer">
+              <button type="button" class="toggle-details-btn">View Highlights +</button>
+              <div class="tech-tags">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">OOP</span>
+                <span class="tech-tag">MySQL</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card project-card reveal">
+            <div class="project-top">
+              <span class="project-index">03</span>
+              <span class="project-role">Front-End Developer</span>
+            </div>
+            <h3>Personal Portfolio &amp; Task Management Web App</h3>
+            <p class="project-summary">Responsive single-page task organizer featuring priority filtering, category tagging, deadline reminders, real-time keyword search, and local storage persistence.</p>
+            <ul class="project-details">
+              <li>Implemented client-side state management with JSON export/import for seamless backups across sessions.</li>
+              <li>Focused on semantic HTML5 markup, high-contrast hierarchy, and fluid mobile layouts.</li>
+            </ul>
+            <div class="project-footer">
+              <button type="button" class="toggle-details-btn">View Highlights +</button>
+              <div class="tech-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript (ES6+)</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card project-card reveal">
+            <div class="project-top">
+              <span class="project-index">04</span>
+              <span class="project-role">System Analyst &amp; Backend Dev</span>
+            </div>
+            <h3>Hospital Outpatient Appointment &amp; Queue Management Prototype</h3>
+            <p class="project-summary">Web-based outpatient scheduling prototype letting patients browse specialist availability, reserve slots, and receive automated digital queue token numbers.</p>
+            <ul class="project-details">
+              <li>Built server-side slot validation checks eliminating double-booking of physician schedules.</li>
+              <li>Generated daily department-wise patient flow reports for clinic administrators.</li>
+            </ul>
+            <div class="project-footer">
+              <button type="button" class="toggle-details-btn">View Highlights +</button>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card project-card reveal">
+            <div class="project-top">
+              <span class="project-index">05</span>
+              <span class="project-role">Independent Developer</span>
+            </div>
+            <h3>Algorithmic Problem-Solving &amp; Data Structures Archive</h3>
+            <p class="project-summary">Solved, tested, and documented over 150 programming problems covering arrays, linked lists, stacks, queues, trees, graphs, sorting, and dynamic programming.</p>
+            <ul class="project-details">
+              <li>Included step-by-step comments and time/space complexity evaluations for every solution.</li>
+              <li>Maintained structured repository versioning with Git to track algorithmic mastery.</li>
+            </ul>
+            <div class="project-footer">
+              <button type="button" class="toggle-details-btn">View Highlights +</button>
+              <div class="tech-tags">
+                <span class="tech-tag">C</span>
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Git</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. RELEVANT ACADEMIC COURSEWORK
+    ======================================================================= -->
+    <section id="coursework">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Academic Domain</div>
+          <h2 class="section-title">Relevant <span class="gradient-text">Coursework</span></h2>
+          <p class="section-subtitle">Core Computer Science &amp; Engineering knowledge mastered throughout my degree.</p>
+        </div>
+
+        <div class="coursework-grid">
+          <article class="glass-card tilt-card course-card reveal">
+            <h3>Programming &amp; Algorithms</h3>
+            <p>Structured Programming (C), Object-Oriented Programming (C++, Java), Data Structures, Design &amp; Analysis of Algorithms, Discrete Mathematics, Theory of Computation, Compiler Design.</p>
+          </article>
+          <article class="glass-card tilt-card course-card reveal">
+            <h3>Software &amp; Web Engineering</h3>
+            <p>Software Engineering &amp; SDLC Models, Web Engineering, System Analysis &amp; Design, Human-Computer Interaction (HCI), Software Quality Assurance &amp; Testing, Software Project Management.</p>
+          </article>
+          <article class="glass-card tilt-card course-card reveal">
+            <h3>Databases &amp; Intelligent Systems</h3>
+            <p>Database Management Systems (DBMS), Relational Algebra, SQL Query Optimization, Data Mining &amp; Warehousing, Machine Learning, Artificial Intelligence, Pattern Recognition.</p>
+          </article>
+          <article class="glass-card tilt-card course-card reveal">
+            <h3>Systems, Networks &amp; Security</h3>
+            <p>Operating Systems, Computer Networks, Microprocessors &amp; Assembly Language, Computer Architecture, Digital Logic Design, Information &amp; Network Security Fundamentals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. EDUCATION (Strictly B.Sc., HSC, SSC — NO M.Sc.)
+    ======================================================================= -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Education</div>
+          <h2 class="section-title">Academic <span class="gradient-text">Qualifications</span></h2>
+          <p class="section-subtitle">Consistent academic progression in Computer Science &amp; Engineering and Science.</p>
+        </div>
+
+        <div class="edu-grid">
+          <article class="glass-card tilt-card edu-card reveal">
+            <span class="edu-year">2024</span>
+            <h3>B.Sc. in Computer Science &amp; Engineering (CSE)</h3>
+            <p class="edu-institute">Northern University Bangladesh (NUB)</p>
+            <div class="edu-result">CGPA: 3.56 / 4.00</div>
+          </article>
+
+          <article class="glass-card tilt-card edu-card reveal">
+            <span class="edu-year">2020</span>
+            <h3>HSC (Science)</h3>
+            <p class="edu-institute">Milestone College, Uttara, Dhaka</p>
+            <div class="edu-result">GPA: 4.17 / 5.00</div>
+          </article>
+
+          <article class="glass-card tilt-card edu-card reveal">
+            <span class="edu-year">2018</span>
+            <h3>SSC (Science)</h3>
+            <p class="edu-institute">Milestone College, Uttara, Dhaka</p>
+            <div class="edu-result">GPA: 4.44 / 5.00</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. SOFTWARE ENGINEERING METHODOLOGY & QUALITY STANDARDS
+    ======================================================================= -->
+    <section id="methodology">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Craftsmanship</div>
+          <h2 class="section-title">Engineering <span class="gradient-text">Methodology</span></h2>
+          <p class="section-subtitle">Four quality pillars I follow on every project to keep code maintainable and reliable.</p>
+        </div>
+
+        <div class="methodology-grid">
+          <article class="glass-card tilt-card method-card reveal">
+            <h3>Clean Code &amp; Readability</h3>
+            <p>Follow consistent naming conventions, single-responsibility functions, modular file organization, and meaningful inline comments so teammates can extend code effortlessly.</p>
+          </article>
+          <article class="glass-card tilt-card method-card reveal">
+            <h3>Version Control Discipline</h3>
+            <p>Practice incremental commits with clear messages, isolated feature branches, and structured pull requests on GitHub for safe collaborative engineering.</p>
+          </article>
+          <article class="glass-card tilt-card method-card reveal">
+            <h3>Verification &amp; Edge-Case Testing</h3>
+            <p>Systematically test form validations, boundary inputs, SQL query constraints, and API responses before marking any task complete.</p>
+          </article>
+          <article class="glass-card tilt-card method-card reveal">
+            <h3>Clear Technical Communication</h3>
+            <p>Maintain up-to-date README files, database ER diagrams, setup instructions, and testing checklists for every software project.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. ACHIEVEMENTS, LEADERSHIP, HOBBIES & FUTURE GOALS
+    ======================================================================= -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Growth &amp; Personality</div>
+          <h2 class="section-title">Achievements, Leadership &amp; <span class="gradient-text">Vision</span></h2>
+          <p class="section-subtitle">Beyond coding: workshops, university clubs, hobbies, and long-term ambitions.</p>
+        </div>
+
+        <div class="dual-grid">
+          <div class="glass-card list-card reveal">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+              Achievements &amp; Workshops
+            </h3>
+            <ul class="feature-list">
+              <li><strong>Modern Web Development &amp; Git Workflows</strong><span>2024</span></li>
+              <li><strong>Software Engineering Practices &amp; Career Readiness</strong><span>2023</span></li>
+              <li><strong>Relational Databases &amp; SQL Optimization</strong><span>2023</span></li>
+              <li><strong>Intra-University Software Project Showcase Recognition</strong><span>2023</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-card list-card reveal">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              Leadership &amp; Volunteering
+            </h3>
+            <ul class="feature-list">
+              <li><strong>NUB Computer Club — Active Member</strong><span>2021 – 2023</span></li>
+              <li><strong>IT Support Volunteer — University Annual Tech Fest</strong><span>2022</span></li>
+              <li><strong>NUB Debating &amp; Public Speaking Society — Member</strong><span>2021 – 2023</span></li>
+              <li><strong>Seminar &amp; Career Workshop Team — Coordinator</strong><span>2023 – 2024</span></li>
+              <li><strong>NUB Social Welfare &amp; Blood Donors Club — Volunteer</strong><span>2022 – 2024</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Hobbies, Weekend Plans & Future Goals -->
+        <div class="hobbies-grid">
+          <div class="glass-card tilt-card hobby-card reveal">
+            <h4>Hobbies &amp; Interests</h4>
+            <p>Reading books across fiction and technology, watching thriller and sci-fi movies, exploring new programming concepts, and solving logical &amp; algorithmic puzzles.</p>
+          </div>
+          <div class="glass-card tilt-card hobby-card reveal">
+            <h4>Weekend Plans</h4>
+            <p>Dedicating weekend hours to practicing coding problems, building small personal software projects, reading software engineering articles, and relaxing with a good sci-fi film.</p>
+          </div>
+          <div class="glass-card tilt-card hobby-card reveal">
+            <h4>Future Goals</h4>
+            <p>Aspiring to become a great full-stack programmer, master scalable software engineering technologies, and work at a progressive organization building impactful software solutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. CONTACT, COPYABLE DETAILS, FORM & ACADEMIC REFERENCES
+    ======================================================================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-badge"><span class="dot"></span> Get In Touch</div>
+          <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+          <p class="section-subtitle">Click Copy on any contact card or send a quick message directly below.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-cards reveal">
+            <div class="glass-card contact-info-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-body">
+                <small>Email</small>
+                <p>ayeshaaa1230@gmail.com</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="ayeshaaa1230@gmail.com">Copy</button>
+            </div>
+
+            <div class="glass-card contact-info-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="contact-body">
+                <small>Phone</small>
+                <p>01972047854</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="01972047854">Copy</button>
+            </div>
+
+            <div class="glass-card contact-info-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="contact-body">
+                <small>Address</small>
+                <p>Sector 7, Road-30, Uttara, Dhaka-1230</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="Sector 7, Road-30, Uttara, Dhaka-1230">Copy</button>
+            </div>
+
+            <div class="glass-card contact-info-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <div class="contact-body">
+                <small>LinkedIn Handle</small>
+                <p>in/ayesha-cse</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="in/ayesha-cse">Copy</button>
+            </div>
+          </div>
+
+          <div class="glass-card contact-form-card reveal">
+            <h3>Send a Quick Message</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" class="form-control" placeholder="e.g. Rahim Ahmed" required />
+              </div>
+              <div class="form-group">
+                <label for="senderEmail">Your Email</label>
+                <input type="email" id="senderEmail" class="form-control" placeholder="e.g. name@company.com" required />
+              </div>
+              <div class="form-group">
+                <label for="senderMessage">Message</label>
+                <textarea id="senderMessage" class="form-control" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Send Message
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Academic References -->
+        <h3 class="references-title reveal">Academic <span class="gradient-text">References</span></h3>
+        <div class="ref-grid">
+          <div class="glass-card tilt-card ref-card reveal">
+            <h4>Muhammed Samsuddoha Alam</h4>
+            <div class="ref-designation">Associate Professor &amp; Coordinator, Dept. of CSE<br>Northern University Bangladesh</div>
+            <div class="ref-meta">
+              <div>Phone: +880 1676-453189</div>
+              <div>Email: msdohanub@yahoo.com</div>
+            </div>
+          </div>
+
+          <div class="glass-card tilt-card ref-card reveal">
+            <h4>Rakibul Hasan</h4>
+            <div class="ref-designation">Lecturer, Dept. of CSE<br>Northern University Bangladesh</div>
+            <div class="ref-meta">
+              <div>Phone: +880 1645-864560</div>
+              <div>Email: rakibul.hasan9610@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Ayesha. Built with passion &amp; clean code.</p>
+    </div>
+  </footer>
+
+  <!-- Back To Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMessage">Copied!</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT — Constellation, Spotlight, Typewriter, 3D Tilt & Interactivity
+  ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. INTERACTIVE CONSTELLATION CANVAS (Twinkling stars + linking lines)
+      ---------------------------------------------------------------------- */
+      const canvas = document.getElementById("stars-canvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+      let w = 0;
+      let h = 0;
+      const mouse = { x: -9999, y: -9999 };
+
+      window.addEventListener("mousemove", function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function resizeCanvas() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        createStars();
+      }
+
+      function createStars() {
+        const count = Math.min(95, Math.floor((w * h) / 14500));
+        stars = [];
+        const colors = ["#ffffff", "#c084fc", "#38bdf8", "#e9d5ff"];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.6 + 0.5,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.7 + 0.3,
+            pulse: Math.random() * 0.015 + 0.004,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function animateConstellation() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha += s.pulse;
+
+          if (s.alpha >= 1 || s.alpha <= 0.2) s.pulse *= -1;
+          if (s.x < 0) s.x = w;
+          if (s.x > w) s.x = 0;
+          if (s.y < 0) s.y = h;
+          if (s.y > h) s.y = 0;
+
+          // Subtle mouse repulsion
+          const dxm = s.x - mouse.x;
+          const dym = s.y - mouse.y;
+          const distMouse = Math.sqrt(dxm * dxm + dym * dym);
+          if (distMouse < 130 && distMouse > 0) {
+            s.x += (dxm / distMouse) * 0.6;
+            s.y += (dym / distMouse) * 0.6;
+          }
+
+          // Connect nearby stars with glowing violet lines
+          for (let j = i + 1; j < stars.length; j++) {
+            const s2 = stars[j];
+            const dx = s.x - s2.x;
+            const dy = s.y - s2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y);
+              ctx.lineTo(s2.x, s2.y);
+              ctx.strokeStyle = "rgba(168, 85, 247, " + (0.22 * (1 - dist / 115)).toFixed(3) + ")";
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = s.alpha;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animateConstellation);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("load", function () {
+        resizeCanvas();
+        animateConstellation();
+      });
+
+      /* ----------------------------------------------------------------------
+         2. CUSTOM MOUSE SPOTLIGHT AURA & 3D TILT CARDS
+      ---------------------------------------------------------------------- */
+      const spotlight = document.getElementById("cursorSpotlight");
+      document.addEventListener("mousemove", function (e) {
+        spotlight.style.opacity = "1";
+        spotlight.style.left = e.clientX + "px";
+        spotlight.style.top = e.clientY + "px";
+      });
+
+      document.querySelectorAll(".glass-card").forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", x + "px");
+          card.style.setProperty("--mouse-y", y + "px");
+
+          if (card.classList.contains("tilt-card")) {
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -4.5;
+            const rotateY = ((x - centerX) / centerX) * 4.5;
+            card.style.transform = "perspective(900px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translateY(-4px)";
+          }
+        });
+
+        card.addEventListener("mouseleave", function () {
+          if (card.classList.contains("tilt-card")) {
+            card.style.transform = "";
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. DYNAMIC TYPEWRITER SUBTITLE
+      ---------------------------------------------------------------------- */
+      const roles = [
+        "Junior Software Engineer",
+        "Full-Stack Web Developer",
+        "Database & SQL Specialist",
+        "Problem Solver"
+      ];
+      const twEl = document.getElementById("typewriterText");
+      let roleIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+
+      function typeLoop() {
+        const current = roles[roleIdx];
+        if (!isDeleting) {
+          twEl.textContent = current.substring(0, charIdx + 1);
+          charIdx++;
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 1700);
+            return;
+          }
+          setTimeout(typeLoop, 75);
+        } else {
+          twEl.textContent = current.substring(0, charIdx - 1);
+          charIdx--;
+          if (charIdx === 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(typeLoop, 320);
+            return;
+          }
+          setTimeout(typeLoop, 40);
+        }
+      }
+      typeLoop();
+
+      /* ----------------------------------------------------------------------
+         4. SCROLL PROGRESS BAR, STICKY NAVBAR, SCROLL-SPY & BACK TO TOP
+      ---------------------------------------------------------------------- */
+      const progressBar = document.getElementById("scrollProgress");
+      const navbar = document.getElementById("navbar");
+      const backToTop = document.getElementById("backToTop");
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".nav-links a");
+
+      window.addEventListener("scroll", function () {
+        const y = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (y / docHeight) * 100 : 0;
+        progressBar.style.width = pct + "%";
+
+        navbar.classList.toggle("scrolled", y > 40);
+        backToTop.classList.toggle("visible", y > 420);
+
+        let currentId = "";
+        sections.forEach(function (sec) {
+          if (y >= sec.offsetTop - 140) {
+            currentId = sec.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+        });
+      });
+
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. PRINT RESUME BUTTON
+      ---------------------------------------------------------------------- */
+      const printResumeBtn = document.getElementById("printResumeBtn");
+      if (printResumeBtn) {
+        printResumeBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. MOBILE MENU DRAWER
+      ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      mobileMenuBtn.addEventListener("click", function () {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          mobileDrawer.classList.remove("open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. SCROLL REVEAL (INTERSECTION OBSERVER)
+      ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-scale");
+      const revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      /* ----------------------------------------------------------------------
+         8. ANIMATED NUMBER COUNTERS & LANGUAGE BARS
+      ---------------------------------------------------------------------- */
+      const counters = document.querySelectorAll(".stat-number");
+      let countersStarted = false;
+      const counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !countersStarted) {
+            countersStarted = true;
+            counters.forEach(function (counter) {
+              const target = parseInt(counter.getAttribute("data-target"), 10);
+              const suffix = counter.getAttribute("data-suffix") || "";
+              const duration = 1400;
+              const startTime = performance.now();
+              function update(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(ease * target) + suffix;
+                if (progress < 1) requestAnimationFrame(update);
+                else counter.textContent = target + suffix;
+              }
+              requestAnimationFrame(update);
+            });
+          }
+        });
+      }, { threshold: 0.35 });
+
+      const statsBar = document.querySelector(".stats-bar");
+      if (statsBar) counterObserver.observe(statsBar);
+
+      const langGrid = document.getElementById("langGrid");
+      const langObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            langGrid.querySelectorAll(".progress-fill").forEach(function (bar) {
+              bar.style.width = bar.getAttribute("data-width");
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      if (langGrid) langObserver.observe(langGrid);
+
+      /* ----------------------------------------------------------------------
+         9. INTERACTIVE SKILLS TABS
+      ---------------------------------------------------------------------- */
+      const tabBtns = document.querySelectorAll(".skill-tab-btn");
+      const tabPanels = document.querySelectorAll(".skills-panel");
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.remove("active");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          const activePanel = document.getElementById("panel-" + target);
+          if (activePanel) activePanel.classList.add("active");
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         10. EXPANDABLE PROJECT HIGHLIGHTS
+      ---------------------------------------------------------------------- */
+      document.querySelectorAll(".toggle-details-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const card = btn.closest(".project-card");
+          const details = card.querySelector(".project-details");
+          const expanded = details.classList.toggle("expanded");
+          btn.textContent = expanded ? "Hide Highlights −" : "View Highlights +";
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         11. TOAST NOTIFICATION & ONE-CLICK COPY BUTTONS
+      ---------------------------------------------------------------------- */
+      const toast = document.getElementById("toast");
+      const toastMessage = document.getElementById("toastMessage");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 3200);
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const value = btn.getAttribute("data-copy");
+          const temp = document.createElement("textarea");
+          temp.value = value;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand("copy");
+            showToast("Copied: " + value);
+          } catch (err) {
+            showToast(value);
+          }
+          document.body.removeChild(temp);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         12. CONTACT FORM VALIDATION
+      ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById("contactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("senderName").value.trim();
+          const email = document.getElementById("senderEmail").value.trim();
+          const message = document.getElementById("senderMessage").value.trim();
+
+          if (!name || !email || !message) {
+            showToast("Please fill out all fields before sending.");
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showToast("Please enter a valid email address.");
+            return;
+          }
+          showToast("Thank you, " + name + "! Your message has been received.");
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
